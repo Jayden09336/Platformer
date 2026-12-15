@@ -9,11 +9,12 @@ Install SCons, then clone the Godot C++ bindings beside the project files:
 
 ```sh
 git clone --recurse-submodules https://github.com/godotengine/godot-cpp.git
-scons platform=linux target=template_debug
+scons platform=linux target=template_debug api_version=4.8
 ```
 
 The build writes `bin/libcards.linux.template_debug.x86_64.so`. Build the release
-library with `scons platform=linux target=template_release`.
+library with `scons platform=linux target=template_release api_version=4.8`.
+The project defaults to API 4.8, matching its Godot 4.8 project setting.
 
 Open `cards.gdextension` in Godot once the matching library exists. The extension
 registers `Card`, `Claws`, `MouseTraps`, `RatPoison`, `RatLauncher`, and `Cards`.

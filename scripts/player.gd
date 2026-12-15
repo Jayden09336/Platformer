@@ -46,3 +46,7 @@ func _physics_process(delta: float) -> void:
 
 func add_coin():
 	coinCollected += 1
+	var hand := Cards.new()
+	var claws := MouseTraps.new()
+	hand.add_card(claws)
+	print(hand.front().damage())
