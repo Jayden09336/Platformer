@@ -8,7 +8,7 @@ int main(){
 
 	c.addCard(mousetrap);
 	std::cout << c.front().damage();
-	
+
 	delete claw;
 	delete mousetrap;
 }

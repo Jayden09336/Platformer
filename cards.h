@@ -1,44 +1,80 @@
-#include <deque>
-#include <string>
+#pragma once
 
-class Card{
-	public:
-	virtual std::string imageDirectory() { return ""; }
-	virtual int damage() { return 0; }
-	virtual int poisonDamage() { return 0; }
+#include <deque>
+
+#include <godot_cpp/classes/ref.hpp>
+#include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/variant/string.hpp>
+
+namespace godot {
+
+class Card : public RefCounted {
+	GDCLASS(Card, RefCounted)
+
+protected:
+	static void _bind_methods();
+
+public:
+	virtual String image_directory() const;
+	virtual int damage() const;
+	virtual int poison_damage() const;
 };
 
 class Claws : public Card {
-	public:
-	int damage() override { return 15; }
+	GDCLASS(Claws, Card)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	int damage() const override { return 15; }
 };
 
 class MouseTraps : public Card {
-	public:
-	int damage() override { return 50; }
+	GDCLASS(MouseTraps, Card)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	int damage() const override { return 50; }
 };
 
 class RatPoison : public Card {
-	public:
-	int damage() override { return 25; }
-	int poisonDamage() override { return 10; }
+	GDCLASS(RatPoison, Card)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	int damage() const override { return 25; }
+	int poison_damage() const override { return 10; }
 };
 
 class RatLauncher : public Card {
-	public:
-	int damage() override { return 35; }
+	GDCLASS(RatLauncher, Card)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	int damage() const override { return 35; }
 };
 
-class Cards {
-	std::deque<Card*> cards;
-	public:
-	Card& front(){
-		return *cards.front();
-	}
-	Card& back(){
-		return *cards.back();
-	}
-	void addCard(Card* card){
-		cards.push_back(card);
-	}
+class Cards : public RefCounted {
+	GDCLASS(Cards, RefCounted)
+
+	std::deque<Ref<Card>> cards;
+
+protected:
+	static void _bind_methods();
+
+public:
+	void add_card(const Ref<Card> &card);
+	Ref<Card> front() const;
+	Ref<Card> back() const;
+	int size() const;
+	void clear();
 };
+
+} // namespace godot
