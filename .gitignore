@@ -1,4 +1,21 @@
 # Godot 4+ specific ignores
 .godot/
-/bin/
-/android/
+bin/
+android/
+
+# Compiled GDExtension binaries (in case any build outside bin/)
+*.dll
+*.so
+*.dylib
+*.framework
+*.xcframework
+
+# C++ & SCons intermediate build files
+*.o
+*.os
+*.obj
+*.lib
+*.exp
+*.pdb
+*.a
+.sconsign.dblite

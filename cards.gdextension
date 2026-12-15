@@ -5,5 +5,5 @@ compatibility_minimum = "4.1"
 
 [libraries]
 
-linux.debug.x86_64 = "res://bin/libcards.linux.template_debug.x86_64.so"
-linux.release.x86_64 = "res://bin/libcards.linux.template_release.x86_64.so"
+linux.debug.x86_64 = "res://bin/libcards.windows.template_debug.x86_64.dll"
+linux.release.x86_64 = "res://bin/libcards.windows.template_debug.x86_64.dll"
