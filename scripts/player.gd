@@ -35,9 +35,12 @@ func _physics_process(delta: float) -> void:
 	
 	# Apply movement
 	if direction:
-		velocity.x += direction * SPEED
+		if abs(velocity.x) >= 130.0:
+			velocity.x = 130.0 * direction
+		else: 
+			velocity.x += direction * SPEED
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = abs(velocity.x) * SPEED * sign(velocity.x)
 
 	move_and_slide()
 
