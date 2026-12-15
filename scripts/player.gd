@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Apply movement
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * move_toward(SPEED, 0, velocity.x)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
