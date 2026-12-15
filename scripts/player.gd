@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 130.0
+const SPEED = 20.0
 const JUMP_VELOCITY = -300.0
 var coinCollected = 0
 
@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Apply movement
 	if direction:
-		velocity.x = direction * move_toward(SPEED, 0, velocity.x)
+		velocity.x += direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
