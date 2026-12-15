@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b82asjvyg3snw" path="res://scenes/platform.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cs5y13o8vgv3j" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://l7mwbmjdasjp" path="res://scenes/killzone.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://d0o4spun5nvii" path="res://scenes/slime.tscn" id="6_p57ef"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -269,3 +270,6 @@ position = Vector2(737, -39)
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_iywne")
 autoplay = &"move"
+
+[node name="Enemy" parent="." unique_id=1653746813 instance=ExtResource("6_p57ef")]
+position = Vector2(57, 1)
