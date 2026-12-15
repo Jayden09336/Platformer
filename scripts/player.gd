@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 20.0
+const SPEED = 5.0
 const JUMP_VELOCITY = -300.0
 var coinCollected = 0
 
@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 		else: 
 			velocity.x += direction * SPEED
 	else:
-		velocity.x = abs(velocity.x) * SPEED * sign(velocity.x)
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
 
