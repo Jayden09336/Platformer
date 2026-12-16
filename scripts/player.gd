@@ -4,7 +4,6 @@ extends CharacterBody2D
 const SPEED = 15.0
 const MAX_SPEED = 150.0
 const JUMP_VELOCITY = -300.0
-var coinCollected = 0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -44,10 +43,3 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
-
-func add_coin():
-	coinCollected += 1
-	var hand := Cards.new()
-	var claws := MouseTraps.new()
-	hand.add_card(claws)
-	print(hand.front().damage())
