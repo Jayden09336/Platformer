@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bgatdpkg608rn"]
 
+[ext_resource type="PackedScene" uid="uid://cvybnhu3xap6e" path="res://scenes/crosshair.tscn" id="1_gee14"]
 [ext_resource type="Script" uid="uid://cqafsd1r4pv73" path="res://scripts/game_manager.gd" id="1_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://c0a5ro7lejkwd" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://bqvpofbjt0quq" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
@@ -213,6 +214,9 @@ _data = {
 }
 
 [node name="Game" type="Node2D" unique_id=1687831214]
+
+[node name="Crosshair" parent="." unique_id=1858489091 instance=ExtResource("1_gee14")]
+top_level = true
 
 [node name="GameManager" type="Node" parent="." unique_id=46139907]
 unique_name_in_owner = true
