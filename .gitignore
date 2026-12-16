@@ -1,6 +1,28 @@
 # Godot 4+ specific ignores
 .godot/
+<<<<<<< HEAD
 /bin/
 /android/
 SConstructs
 cards.gdextension
+=======
+bin/
+android/
+
+# Compiled GDExtension binaries (in case any build outside bin/)
+*.dll
+*.so
+*.dylib
+*.framework
+*.xcframework
+
+# C++ & SCons intermediate build files
+*.o
+*.os
+*.obj
+*.lib
+*.exp
+*.pdb
+*.a
+.sconsign.dblite
+>>>>>>> c307c3708377c2891055d5e1966edeb4efc209af
