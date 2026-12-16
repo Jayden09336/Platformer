@@ -22,10 +22,27 @@ int Card::poison_damage() const {
 	return 0;
 }
 
+String Claws::image_directory() const {
+	return "res://assets/sprites/clawCard.png";
+}
+
+String MouseTraps::image_directory() const {
+	return "res://assets/sprites/mousetrapCard.png";
+}
+
+String RatPoison::image_directory() const {
+	return "res://assets/sprites/ratpoisonCard.png";
+}
+
+String RatLauncher::image_directory() const {
+	return "res://assets/sprites/ratlauncherCard.png";
+}
+
 void Cards::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("add_card", "card"), &Cards::add_card);
 	ClassDB::bind_method(D_METHOD("front"), &Cards::front);
 	ClassDB::bind_method(D_METHOD("back"), &Cards::back);
+	ClassDB::bind_method(D_METHOD("get_card", "index"), &Cards::get_card);
 	ClassDB::bind_method(D_METHOD("size"), &Cards::size);
 	ClassDB::bind_method(D_METHOD("clear"), &Cards::clear);
 }
@@ -42,6 +59,10 @@ Ref<Card> Cards::front() const {
 
 Ref<Card> Cards::back() const {
 	return cards.empty() ? Ref<Card>() : cards.back();
+}
+
+Ref<Card> Cards::get_card(int index) const {
+	return index < 0 || index >= static_cast<int>(cards.size()) ? Ref<Card>() : cards[index];
 }
 
 int Cards::size() const {

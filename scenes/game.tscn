@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cs5y13o8vgv3j" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://l7mwbmjdasjp" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://d0o4spun5nvii" path="res://scenes/slime.tscn" id="6_p57ef"]
+[ext_resource type="Script" path="res://scripts/card_queue_hud.gd" id="7_card_hud"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -282,3 +283,10 @@ autoplay = &"move"
 
 [node name="Enemy" parent="." unique_id=1653746813 instance=ExtResource("6_p57ef")]
 position = Vector2(57, 1)
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1991872450]
+
+[node name="CardQueueHUD" type="Control" parent="HUDLayer" unique_id=1991872451]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("7_card_hud")

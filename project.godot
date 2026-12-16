@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="PlatformerFromTutorial"
-run/main_scene="uid://76sxx6o5tp5g"
+run/main_scene="uid://bgatdpkg608rn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -28,6 +28,7 @@ protected:
 
 public:
 	int damage() const override { return 15; }
+	String image_directory() const override;
 };
 
 class MouseTraps : public Card {
@@ -38,6 +39,7 @@ protected:
 
 public:
 	int damage() const override { return 50; }
+	String image_directory() const override;
 };
 
 class RatPoison : public Card {
@@ -49,6 +51,7 @@ protected:
 public:
 	int damage() const override { return 25; }
 	int poison_damage() const override { return 10; }
+	String image_directory() const override;
 };
 
 class RatLauncher : public Card {
@@ -59,6 +62,7 @@ protected:
 
 public:
 	int damage() const override { return 35; }
+	String image_directory() const override;
 };
 
 class Cards : public RefCounted {
@@ -73,6 +77,7 @@ public:
 	void add_card(const Ref<Card> &card);
 	Ref<Card> front() const;
 	Ref<Card> back() const;
+	Ref<Card> get_card(int index) const;
 	int size() const;
 	void clear();
 };
