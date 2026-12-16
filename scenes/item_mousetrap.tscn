@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://dk0jq1ol2mqoo"]
 
+[ext_resource type="Script" uid="uid://b2kfieuted3fj" path="res://scripts/item_mousetrap.gd" id="1_qqhck"]
 [ext_resource type="Texture2D" uid="uid://c4lvfwkcwp66m" path="res://assets/sprites/mousetrapCard.png" id="1_vpbt1"]
 
-[node name="item_mousetrap" type="Node2D" unique_id=919263825]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpbt1"]
+size = Vector2(20, 28)
+
+[node name="item_mousetrap" type="Area2D" unique_id=617572129]
+script = ExtResource("1_qqhck")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2067297198]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_vpbt1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=629485823]
+shape = SubResource("RectangleShape2D_vpbt1")
