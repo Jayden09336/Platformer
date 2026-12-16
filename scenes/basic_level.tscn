@@ -698,10 +698,6 @@ sources/2 = SubResource("TileSetAtlasSource_7smcb")
 
 [node name="BasicLevel" type="Node2D" unique_id=1701627438]
 
-[node name="item_mousetrap" parent="." unique_id=919263825 instance=ExtResource("1_qb4si")]
-top_level = true
-position = Vector2(89.06525, -6.474289)
-
 [node name="Crosshair" parent="." unique_id=1858489091 instance=ExtResource("1_tn7vo")]
 top_level = true
 position = Vector2(0, -2)
@@ -741,3 +737,8 @@ script = ExtResource("6_game_manager")
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("7_card_hud")
+
+[node name="item_mousetrap" parent="." unique_id=617572129 instance=ExtResource("1_qb4si")]
+position = Vector2(82, -17)
+
+[connection signal="body_entered" from="item_mousetrap" to="item_mousetrap" method="_on_body_entered"]

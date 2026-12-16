@@ -7,6 +7,8 @@
 size = Vector2(20, 28)
 
 [node name="item_mousetrap" type="Area2D" unique_id=617572129]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_qqhck")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2067297198]
