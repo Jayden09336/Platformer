@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cdj2pqsw1noax"]
+
+[ext_resource type="Texture2D" uid="uid://bcy4itfxclx3k" path="res://assets/sprites/CardsItem/reversequeueCard.png" id="1_f5x3j"]
+[ext_resource type="Script" uid="uid://c2qnucnwy36jc" path="res://scripts/item_reversequeue.gd" id="1_h4sxg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4sxg"]
+size = Vector2(22, 30)
+
+[node name="item_reversequeue" type="Area2D" unique_id=1020002835]
+script = ExtResource("1_h4sxg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1791147953]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_f5x3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1585284510]
+shape = SubResource("RectangleShape2D_h4sxg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

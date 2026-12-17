@@ -64,10 +64,20 @@ Ref<Card> Cards::pop_front() {
 	return card;
 }
 
+Ref<Card> Cards::pop_back() {
+	if (cards.empty()) {
+		return Ref<Card>();
+	}
+	Ref<Card> card = cards.back();
+	cards.pop_back();
+	return card;
+}
+
 void Cards::rotate_front() {
 	if (cards.size() > 1) {
-		cards.push_back(cards.front());
 		cards.pop_front();
+		cards.push_front(cards.back());
+		cards.pop_back();
 	}
 }
 

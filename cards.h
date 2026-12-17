@@ -75,8 +75,9 @@ protected:
 
 public:
 	void add_card(const Ref<Card> &card);
-	Ref<Card> pop_front();
 	void rotate_front();
+	Ref<Card> pop_front();
+	Ref<Card> pop_back();
 	Ref<Card> front() const;
 	Ref<Card> back() const;
 	Ref<Card> get_card(int index) const;
