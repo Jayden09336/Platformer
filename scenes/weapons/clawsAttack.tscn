@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dad8g3to7nfee"]
+
+[ext_resource type="Texture2D" uid="uid://h5k8knyc8t4w" path="res://assets/sprites/Weapons/Claws/001.png" id="1_6rnnp"]
+[ext_resource type="Texture2D" uid="uid://jdvvuwk0bk7j" path="res://assets/sprites/Weapons/Claws/002.png" id="2_e24e2"]
+[ext_resource type="Texture2D" uid="uid://co0ic40gyna8m" path="res://assets/sprites/Weapons/Claws/003.png" id="3_p1mch"]
+[ext_resource type="Texture2D" uid="uid://8kc3wlg00x3o" path="res://assets/sprites/Weapons/Claws/004.png" id="4_ltas5"]
+[ext_resource type="Texture2D" uid="uid://bk45jxmujh1tu" path="res://assets/sprites/Weapons/Claws/005.png" id="5_dko8a"]
+[ext_resource type="Texture2D" uid="uid://b08bmn5jvd1b0" path="res://assets/sprites/Weapons/Claws/006.png" id="6_8d0wy"]
+[ext_resource type="Script" path="res://scripts/weapon_attack.gd" id="11_attack"]
+[ext_resource type="Texture2D" uid="uid://eihddmh46avm" path="res://assets/sprites/Weapons/Claws/007.png" id="7_d4kji"]
+[ext_resource type="Texture2D" uid="uid://bgs2v6skku75c" path="res://assets/sprites/Weapons/Claws/008.png" id="8_kcks4"]
+[ext_resource type="Texture2D" uid="uid://l1pif3pgape3" path="res://assets/sprites/Weapons/Claws/009.png" id="9_nxfbu"]
+[ext_resource type="Texture2D" uid="uid://c3s3k63cnpt2y" path="res://assets/sprites/Weapons/Claws/010.png" id="10_ndw8k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1bhdc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6rnnp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e24e2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p1mch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ltas5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dko8a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8d0wy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_d4kji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kcks4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_nxfbu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ndw8k")
+}],
+"loop": 0,
+"name": &"projectile",
+"speed": 28.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pfmgu"]
+size = Vector2(61.5, 78.5)
+
+[node name="Area2D" type="Area2D" unique_id=421792274]
+script = ExtResource("11_attack")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=511662995]
+sprite_frames = SubResource("SpriteFrames_1bhdc")
+animation = &"projectile"
+frame_progress = 0.69609374
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1557621697]
+position = Vector2(16.25, 0)
+shape = SubResource("RectangleShape2D_pfmgu")

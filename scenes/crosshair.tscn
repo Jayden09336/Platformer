@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvybnhu3xap6e"]
 
-[ext_resource type="Script" uid="uid://bsbj6edra8rms" path="res://crosshair.gd" id="1_6blvt"]
+[ext_resource type="Script" uid="uid://bsbj6edra8rms" path="res://scripts/crosshair.gd" id="1_6blvt"]
 [ext_resource type="Texture2D" uid="uid://cce6b2e1px3wo" path="res://assets/sprites/crosshair.png" id="2_norqy"]
 
 [node name="Crosshair" type="Node2D" unique_id=1858489091]

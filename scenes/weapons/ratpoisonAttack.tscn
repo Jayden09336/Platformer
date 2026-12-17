@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dyjmcbyt8gkmi"]
+
+[ext_resource type="Texture2D" uid="uid://cij3fa4ly2tca" path="res://assets/sprites/Weapons/RatPoison/projectile.png" id="1_03km8"]
+[ext_resource type="Script" uid="uid://xec6rlr2sva6" path="res://scripts/weapon_attack.gd" id="2_attack"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_138pv"]
+size = Vector2(15.25, 15.25)
+
+[node name="Area2D" type="Area2D" unique_id=189761859]
+script = ExtResource("2_attack")
+projectile = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=391355545]
+position = Vector2(14, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_03km8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=82933315]
+position = Vector2(15, 1)
+shape = SubResource("RectangleShape2D_138pv")

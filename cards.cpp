@@ -40,6 +40,8 @@ String RatLauncher::image_directory() const {
 
 void Cards::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("add_card", "card"), &Cards::add_card);
+	ClassDB::bind_method(D_METHOD("pop_front"), &Cards::pop_front);
+	ClassDB::bind_method(D_METHOD("rotate_front"), &Cards::rotate_front);
 	ClassDB::bind_method(D_METHOD("front"), &Cards::front);
 	ClassDB::bind_method(D_METHOD("back"), &Cards::back);
 	ClassDB::bind_method(D_METHOD("get_card", "index"), &Cards::get_card);
@@ -50,6 +52,22 @@ void Cards::_bind_methods() {
 void Cards::add_card(const Ref<Card> &card) {
 	if (card.is_valid()) {
 		cards.push_back(card);
+	}
+}
+
+Ref<Card> Cards::pop_front() {
+	if (cards.empty()) {
+		return Ref<Card>();
+	}
+	Ref<Card> card = cards.front();
+	cards.pop_front();
+	return card;
+}
+
+void Cards::rotate_front() {
+	if (cards.size() > 1) {
+		cards.push_back(cards.front());
+		cards.pop_front();
 	}
 }
 

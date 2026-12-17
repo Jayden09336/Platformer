@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://wmaue4vks6vl"]
+
+[ext_resource type="Texture2D" uid="uid://caiwddcj2w5so" path="res://assets/sprites/Weapons/MouseTraps/projectile.png" id="1_sernt"]
+[ext_resource type="Script" uid="uid://xec6rlr2sva6" path="res://scripts/weapon_attack.gd" id="2_attack"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jubpa"]
+size = Vector2(28.5, 27.5)
+
+[node name="Area2D2" type="Area2D" unique_id=1988619840]
+script = ExtResource("2_attack")
+projectile = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=588943180]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_sernt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703790273]
+position = Vector2(9, 1)
+shape = SubResource("RectangleShape2D_jubpa")

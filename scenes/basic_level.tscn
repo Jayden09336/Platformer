@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c0a5ro7lejkwd" path="res://scenes/player.tscn" id="2_7smcb"]
 [ext_resource type="Script" uid="uid://cqafsd1r4pv73" path="res://scripts/game_manager.gd" id="6_game_manager"]
 [ext_resource type="Script" uid="uid://bs2rgv766foe2" path="res://scripts/card_queue_hud.gd" id="7_card_hud"]
+[ext_resource type="PackedScene" uid="uid://ouuww737je66" path="res://scenes/item_ratpoison.tscn" id="7_nn4vb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7smcb"]
 texture = ExtResource("1_r4rpn")
@@ -741,4 +742,23 @@ script = ExtResource("7_card_hud")
 [node name="item_mousetrap" parent="." unique_id=617572129 instance=ExtResource("1_qb4si")]
 position = Vector2(82, -17)
 
+[node name="item_mousetrap2" parent="." unique_id=441807206 instance=ExtResource("1_qb4si")]
+position = Vector2(128, -17)
+
+[node name="item_ratpoison" parent="." unique_id=684595623 instance=ExtResource("7_nn4vb")]
+position = Vector2(-95, 78)
+collision_layer = 2
+collision_mask = 2
+
+[node name="item_ratpoison2" parent="." unique_id=1946293304 instance=ExtResource("7_nn4vb")]
+position = Vector2(34, 79)
+collision_layer = 2
+collision_mask = 2
+
+[node name="item_ratpoison3" parent="." unique_id=2072343607 instance=ExtResource("7_nn4vb")]
+position = Vector2(103, 80)
+collision_layer = 2
+collision_mask = 2
+
 [connection signal="body_entered" from="item_mousetrap" to="item_mousetrap" method="_on_body_entered"]
+[connection signal="body_entered" from="item_mousetrap2" to="item_mousetrap2" method="_on_body_entered"]
