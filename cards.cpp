@@ -23,19 +23,19 @@ int Card::poison_damage() const {
 }
 
 String Claws::image_directory() const {
-	return "res://assets/sprites/clawCard.png";
+	return "res://assets/sprites/CardsItem/clawCard.png";
 }
 
 String MouseTraps::image_directory() const {
-	return "res://assets/sprites/mousetrapCard.png";
+	return "res://assets/sprites/CardsItem/mousetrapCard.png";
 }
 
 String RatPoison::image_directory() const {
-	return "res://assets/sprites/ratpoisonCard.png";
+	return "res://assets/sprites/CardsItem/ratpoisonCard.png";
 }
 
 String RatLauncher::image_directory() const {
-	return "res://assets/sprites/ratlauncherCard.png";
+	return "res://assets/sprites/CardsItem/ratlauncherCard.png";
 }
 
 void Cards::_bind_methods() {

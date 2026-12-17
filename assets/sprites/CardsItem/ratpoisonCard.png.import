@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdoba3sncsrqc"
-path="res://.godot/imported/clawCard.png-22d752404949ad55e3d0e67fb3c38ca3.ctex"
+uid="uid://dwoeln6vtpven"
+path="res://.godot/imported/ratpoisonCard.png-b68e50c788769392f950dc14113f16a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/clawCard.png"
-dest_files=["res://.godot/imported/clawCard.png-22d752404949ad55e3d0e67fb3c38ca3.ctex"]
+source_file="res://assets/sprites/CardsItem/ratpoisonCard.png"
+dest_files=["res://.godot/imported/ratpoisonCard.png-b68e50c788769392f950dc14113f16a3.ctex"]
 
 [params]
 

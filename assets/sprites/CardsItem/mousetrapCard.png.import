@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwoeln6vtpven"
-path="res://.godot/imported/ratpoisonCard.png-d6fac5ca679a61ae00889abc703d0705.ctex"
+uid="uid://c4lvfwkcwp66m"
+path="res://.godot/imported/mousetrapCard.png-0b24af24aa49d2682ed80779a0ee65b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ratpoisonCard.png"
-dest_files=["res://.godot/imported/ratpoisonCard.png-d6fac5ca679a61ae00889abc703d0705.ctex"]
+source_file="res://assets/sprites/CardsItem/mousetrapCard.png"
+dest_files=["res://.godot/imported/mousetrapCard.png-0b24af24aa49d2682ed80779a0ee65b6.ctex"]
 
 [params]
 

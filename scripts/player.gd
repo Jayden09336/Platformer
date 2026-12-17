@@ -16,7 +16,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):
 		_attack()
 	elif event.is_action_pressed("cycle_weapon") and game_manager != null:
-		game_manager.card_queue.rotate_front()
+		game_manager.card_queue.pop_front()
 
 func _attack() -> void:
 	if game_manager == null:

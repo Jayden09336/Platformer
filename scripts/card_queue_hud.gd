@@ -2,7 +2,7 @@ extends Control
 
 const CARD_SIZE := Vector2(64, 88)
 const CARD_SPACING := 28.0
-const EMPTY_QUEUE_CARD := preload("res://assets/sprites/clawCard.png")
+const EMPTY_QUEUE_CARD := preload("res://assets/sprites/CardsItem/clawCard.png")
 
 @onready var game_manager: Node = get_tree().get_first_node_in_group("game_manager")
 
@@ -27,7 +27,7 @@ func _process(_delta: float) -> void:
 func _get_card_paths() -> Array[String]:
 	var paths: Array[String] = []
 	if game_manager.card_queue.size() == 0:
-		paths.append("res://assets/sprites/clawCard.png")
+		paths.append("res://assets/sprites/CardsItem/clawCard.png")
 	else:
 		for index in game_manager.card_queue.size():
 			var card = game_manager.card_queue.get_card(index)

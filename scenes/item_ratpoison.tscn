@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ouuww737je66"]
 
 [ext_resource type="Script" uid="uid://ddlm6qjhsc1nc" path="res://scripts/item_ratpoison.gd" id="1_8ftj7"]
-[ext_resource type="Texture2D" uid="uid://dwoeln6vtpven" path="res://assets/sprites/ratpoisonCard.png" id="1_ir4o7"]
+[ext_resource type="Texture2D" uid="uid://dwoeln6vtpven" path="res://assets/sprites/CardsItem/ratpoisonCard.png" id="1_ir4o7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ftj7"]
 size = Vector2(20, 28)

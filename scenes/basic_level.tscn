@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cqafsd1r4pv73" path="res://scripts/game_manager.gd" id="6_game_manager"]
 [ext_resource type="Script" uid="uid://bs2rgv766foe2" path="res://scripts/card_queue_hud.gd" id="7_card_hud"]
 [ext_resource type="PackedScene" uid="uid://ouuww737je66" path="res://scenes/item_ratpoison.tscn" id="7_nn4vb"]
+[ext_resource type="PackedScene" uid="uid://ca7uxecydc7tt" path="res://scenes/npc/cat.tscn" id="8_lw5yc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7smcb"]
 texture = ExtResource("1_r4rpn")
@@ -759,6 +760,9 @@ collision_mask = 2
 position = Vector2(103, 80)
 collision_layer = 2
 collision_mask = 2
+
+[node name="catmeow" parent="." unique_id=500395755 instance=ExtResource("8_lw5yc")]
+position = Vector2(250, -13)
 
 [connection signal="body_entered" from="item_mousetrap" to="item_mousetrap" method="_on_body_entered"]
 [connection signal="body_entered" from="item_mousetrap2" to="item_mousetrap2" method="_on_body_entered"]

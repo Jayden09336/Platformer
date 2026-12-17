@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dk0jq1ol2mqoo"]
 
 [ext_resource type="Script" uid="uid://b2kfieuted3fj" path="res://scripts/item_mousetrap.gd" id="1_qqhck"]
-[ext_resource type="Texture2D" uid="uid://c4lvfwkcwp66m" path="res://assets/sprites/mousetrapCard.png" id="1_vpbt1"]
+[ext_resource type="Texture2D" uid="uid://c4lvfwkcwp66m" path="res://assets/sprites/CardsItem/mousetrapCard.png" id="1_vpbt1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpbt1"]
 size = Vector2(20, 28)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4lvfwkcwp66m"
-path="res://.godot/imported/mousetrapCard.png-1f5c304f7736ffff0b87900838ead5c8.ctex"
+uid="uid://bcy4itfxclx3k"
+path="res://.godot/imported/reversequeueCard.png-6e186d345157516c736a4723f87e026a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/mousetrapCard.png"
-dest_files=["res://.godot/imported/mousetrapCard.png-1f5c304f7736ffff0b87900838ead5c8.ctex"]
+source_file="res://assets/sprites/CardsItem/reversequeueCard.png"
+dest_files=["res://.godot/imported/reversequeueCard.png-6e186d345157516c736a4723f87e026a.ctex"]
 
 [params]
 
