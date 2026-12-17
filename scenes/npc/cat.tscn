@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ca7uxecydc7tt"]
 
 [ext_resource type="Texture2D" uid="uid://xyus71olpkey" path="res://assets/sprites/enemy/cat.png" id="1_6xulw"]
-[ext_resource type="Script" uid="uid://bs2pds13aykkt" path="res://scenes/npc/cat.gd" id="1_bk48m"]
+[ext_resource type="Script" uid="uid://bs2pds13aykkt" path="res://scripts/npc/cat.gd" id="1_bk48m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6xulw"]
 
