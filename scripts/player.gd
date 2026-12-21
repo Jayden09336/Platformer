@@ -8,6 +8,8 @@ const RATPOISON_SCENE: PackedScene = preload("res://scenes/weapons/ratpoisonAtta
 const SPEED = 15.0
 const MAX_SPEED = 150.0
 const JUMP_VELOCITY = -300.0
+const MAX_HEALTH := 3
+const DAMAGE_COOLDOWN := 1.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var game_manager: Node = get_tree().get_first_node_in_group("game_manager")
@@ -18,12 +20,48 @@ const WEAPON_FIRE_RATES := {"claws": 0.5, "mousetraps": 0.55, "ratpoison": 0.2}
 var _fire_cooldown := 0.0
 var _cooldown_duration := WEAPON_FIRE_RATES["claws"]
 var _card_ammo: Dictionary = {}
+var health := MAX_HEALTH
+var _damage_cooldown := 0.0
+var _health_label: Label
 
 func _ready() -> void:
 	add_to_group("player")
+	_create_health_ui()
 
 func _process(delta: float) -> void:
 	_fire_cooldown = maxf(0.0, _fire_cooldown - delta)
+	_damage_cooldown = maxf(0.0, _damage_cooldown - delta)
+	if _damage_cooldown <= 0.0:
+		animated_sprite.modulate = Color.WHITE
+
+func take_damage() -> void:
+	if _damage_cooldown > 0.0 or health <= 0:
+		return
+
+	health -= 1
+	_damage_cooldown = DAMAGE_COOLDOWN
+	_update_health_ui()
+	animated_sprite.modulate = Color(1.0, 0.35, 0.35)
+
+func _create_health_ui() -> void:
+	var canvas := CanvasLayer.new()
+	canvas.name = "HealthUI"
+	add_child(canvas)
+
+	_health_label = Label.new()
+	_health_label.name = "Hearts"
+	_health_label.position = Vector2(525, 550)
+	_health_label.add_theme_font_size_override("font_size", 28)
+	_health_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.35))
+	_health_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	_health_label.add_theme_constant_override("shadow_offset_x", 2)
+	_health_label.add_theme_constant_override("shadow_offset_y", 2)
+	canvas.add_child(_health_label)
+	_update_health_ui()
+
+func _update_health_ui() -> void:
+	if _health_label != null:
+		_health_label.text = "♥ ".repeat(health) + "♡ ".repeat(MAX_HEALTH - health)
 
 func get_fire_progress() -> float:
 	return 1.0 - (_fire_cooldown / _cooldown_duration) if _cooldown_duration > 0.0 else 1.0
