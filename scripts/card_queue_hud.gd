@@ -92,7 +92,7 @@ func _refresh_cards() -> void:
 		card_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		card_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		card_view.size = CARD_SIZE
-		card_view.position = Vector2(draw_index * CARD_SPACING, 0)
+		card_view.position = Vector2(draw_index * CARD_SPACING + 20, 20)
 		card_view.z_index = deque_index
 		card_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(card_view)
