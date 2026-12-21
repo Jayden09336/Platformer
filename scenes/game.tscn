@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cs5y13o8vgv3j" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://l7mwbmjdasjp" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://d0o4spun5nvii" path="res://scenes/slime.tscn" id="6_p57ef"]
-[ext_resource type="Script" path="res://scripts/card_queue_hud.gd" id="7_card_hud"]
+[ext_resource type="Script" uid="uid://bs2rgv766foe2" path="res://scripts/card_queue_hud.gd" id="7_card_hud"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -233,6 +233,7 @@ layer_1/tile_data = PackedInt32Array(65535, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 3, 
 
 [node name="Player" parent="." unique_id=926568150 instance=ExtResource("1_uwrxv")]
 z_index = 100
+position = Vector2(0, -10)
 collision_layer = 2
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=166244829]

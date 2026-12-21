@@ -1,6 +1,9 @@
 [gd_scene format=4 uid="uid://kdd6im2a1lbj"]
 
 [ext_resource type="TileSet" uid="uid://blev0x8uxpsp" path="res://assets/sprites/citycollision.tres" id="1_e0cvd"]
+[ext_resource type="PackedScene" uid="uid://c0a5ro7lejkwd" path="res://scenes/player.tscn" id="2_niitk"]
+[ext_resource type="Script" uid="uid://bs2rgv766foe2" path="res://scripts/card_queue_hud.gd" id="3_d5djh"]
+[ext_resource type="Script" uid="uid://cqafsd1r4pv73" path="res://scripts/game_manager.gd" id="4_ok6xr"]
 
 [node name="Level2" type="Node2D" unique_id=1895440141]
 
@@ -35,3 +38,20 @@ tile_set = ExtResource("1_e0cvd")
 [node name="TileMapLayer" type="TileMapLayer" parent="TileMapLayer/TileMapLayer/TileMapLayer/TileMapLayer2/TileMapLayer/TileMapLayer/TileMapLayer" unique_id=384196737]
 tile_map_data = PackedByteArray("AAAbAP//AgAdAAsAAAAbAAAAAgAdAAwAAAAbAAEAAgAdAAwAAAAbAAIAAgAdAAwAAAAbAAMAAgAdAAwAAAAbAAUAAgAdAA0AAAAbAAQAAgAdAAwAAAAdAP//AgAeAA0AAAAdAP7/AgAeAAwAAAAdAP3/AgAeAAwAAAAdAPz/AgAeAAwAAAAdAPv/AgAeAAsAAAAiAPv/AgAdAA0AAAAiAPr/AgAdAAwAAAAiAPn/AgAdAAwAAAAiAPj/AgAdAAwAAAAiAPf/AgAdAAsAAAAiAPz/AgAeAAgAAAAbAPj/AgAcAAgAAAAeAPX/AgAMAA0AAAAgAPX/AgANAA0AAAAfAPX/AgAOAA0AAAA=")
 tile_set = ExtResource("1_e0cvd")
+
+[node name="Player" parent="." unique_id=926568150 instance=ExtResource("2_niitk")]
+position = Vector2(-947, 131)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1819897804]
+zoom = Vector2(2.3, 2.3)
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=104113827]
+
+[node name="CardQueueHUD" type="Control" parent="HUDLayer" unique_id=1625116546]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("3_d5djh")
+metadata/_edit_use_anchors_ = true
+
+[node name="GameManager" type="Node" parent="." unique_id=2034904256]
+script = ExtResource("4_ok6xr")
