@@ -773,13 +773,5 @@ position = Vector2(2, -9)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1603634092]
 zoom = Vector2(2.3, 2.3)
 
-[node name="Label" type="Label" parent="Player/Camera2D" unique_id=925586846]
-offset_left = -249.0
-offset_top = 118.0
-offset_right = -125.0
-offset_bottom = 141.0
-text = "ALPHA VERSION"
-vertical_alignment = 2
-
 [connection signal="body_entered" from="item_mousetrap" to="item_mousetrap" method="_on_body_entered"]
 [connection signal="body_entered" from="item_mousetrap2" to="item_mousetrap2" method="_on_body_entered"]

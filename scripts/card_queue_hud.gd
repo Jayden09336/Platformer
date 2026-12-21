@@ -8,13 +8,22 @@ const EMPTY_QUEUE_CARD := preload("res://assets/sprites/CardsItem/clawCard.png")
 
 var _displayed_cards: Array[TextureRect] = []
 var _last_signature: Array[String] = []
+var _player: Node
+var _fire_bar: ProgressBar
+var _ammo_label: Label
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	position = Vector2(16, 16)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_create_weapon_status()
 	_refresh_cards()
 
 func _process(_delta: float) -> void:
+	if _player == null or not is_instance_valid(_player):
+		_player = get_tree().get_first_node_in_group("player")
+	if _player != null:
+		_fire_bar.value = _player.get_fire_progress() * 100.0
+		_ammo_label.text = _player.get_current_ammo_text()
 	if game_manager == null or not is_instance_valid(game_manager):
 		game_manager = get_tree().get_first_node_in_group("game_manager")
 		if game_manager == null:
@@ -23,6 +32,37 @@ func _process(_delta: float) -> void:
 	if signature != _last_signature:
 		_last_signature = signature
 		_refresh_cards()
+
+func _create_weapon_status() -> void:
+	_fire_bar = ProgressBar.new()
+	_fire_bar.name = "FireCooldownBar"
+	_fire_bar.min_value = 0.0
+	_fire_bar.max_value = 100.0
+	_fire_bar.value = 100.0
+	_fire_bar.show_percentage = false
+	_fire_bar.anchor_left = 0.15
+	_fire_bar.anchor_right = 0.85
+	_fire_bar.anchor_top = 1.0
+	_fire_bar.anchor_bottom = 1.0
+	_fire_bar.offset_left = 0.0
+	_fire_bar.offset_right = 0.0
+	_fire_bar.offset_top = -28.0
+	_fire_bar.offset_bottom = -16.0
+	_fire_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_fire_bar)
+
+	_ammo_label = Label.new()
+	_ammo_label.name = "AmmoLabel"
+	_ammo_label.text = "Ammo: ∞"
+	_ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ammo_label.anchor_left = 0.15
+	_ammo_label.anchor_right = 0.85
+	_ammo_label.anchor_top = 1.0
+	_ammo_label.anchor_bottom = 1.0
+	_ammo_label.offset_top = -54.0
+	_ammo_label.offset_bottom = -30.0
+	_ammo_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_ammo_label)
 
 func _get_card_paths() -> Array[String]:
 	var paths: Array[String] = []
@@ -54,5 +94,6 @@ func _refresh_cards() -> void:
 		card_view.size = CARD_SIZE
 		card_view.position = Vector2(draw_index * CARD_SPACING, 0)
 		card_view.z_index = deque_index
+		card_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(card_view)
 		_displayed_cards.append(card_view)
