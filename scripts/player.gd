@@ -15,7 +15,7 @@ const DAMAGE_COOLDOWN := 1.0
 @onready var game_manager: Node = get_tree().get_first_node_in_group("game_manager")
 
 const WEAPON_AMMO := {"mousetraps": 15, "ratpoison": 20}
-const WEAPON_FIRE_RATES := {"claws": 0.5, "mousetraps": 0.55, "ratpoison": 0.2}
+const WEAPON_FIRE_RATES := {"claws": 0.5, "mousetraps": 0.55, "ratpoison": 0.35}
 
 var _fire_cooldown := 0.0
 var _cooldown_duration := WEAPON_FIRE_RATES["claws"]
@@ -33,6 +33,7 @@ func _process(delta: float) -> void:
 	_damage_cooldown = maxf(0.0, _damage_cooldown - delta)
 	if _damage_cooldown <= 0.0:
 		animated_sprite.modulate = Color.WHITE
+	is_firing()
 
 func take_damage() -> void:
 	if _damage_cooldown > 0.0 or health <= 0:
@@ -76,10 +77,12 @@ func get_current_ammo_text() -> String:
 		return "Ammo: %d / %d" % [remaining, maximum]
 	return "Ammo: ∞"
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("shoot"):
+func is_firing() -> void:
+	if Input.is_action_pressed("shoot"):
 		_attack()
-	elif event.is_action_pressed("cycle_weapon") and game_manager != null:
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("cycle_weapon") and game_manager != null:
 		game_manager.card_queue.pop_front()
 
 func _attack() -> void:
