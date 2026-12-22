@@ -64,6 +64,8 @@ func _create_health_ui() -> void:
 	_update_health_ui()
 
 func _stopMoving() -> void:
+	if game_manager.card_queue.size() == 0:
+		return
 	SPEED_FACTOR = 0
 
 func _update_health_ui() -> void:

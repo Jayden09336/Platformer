@@ -17,6 +17,14 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_6xulw")
 }],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6xulw")
+}],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
