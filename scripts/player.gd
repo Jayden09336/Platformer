@@ -11,6 +11,8 @@ const JUMP_VELOCITY = -300.0
 const MAX_HEALTH := 3
 const DAMAGE_COOLDOWN := 1.0
 
+var SPEED_FACTOR := 1
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var game_manager: Node = get_tree().get_first_node_in_group("game_manager")
 
@@ -33,6 +35,7 @@ func _process(delta: float) -> void:
 	_damage_cooldown = maxf(0.0, _damage_cooldown - delta)
 	if _damage_cooldown <= 0.0:
 		animated_sprite.modulate = Color.WHITE
+		SPEED_FACTOR = 1
 	is_firing()
 
 func take_damage() -> void:
@@ -60,6 +63,9 @@ func _create_health_ui() -> void:
 	canvas.add_child(_health_label)
 	_update_health_ui()
 
+func _stopMoving() -> void:
+	SPEED_FACTOR = 0
+
 func _update_health_ui() -> void:
 	if _health_label != null:
 		_health_label.text = "♥ ".repeat(health) + "♡ ".repeat(MAX_HEALTH - health)
@@ -80,6 +86,7 @@ func get_current_ammo_text() -> String:
 func is_firing() -> void:
 	if Input.is_action_pressed("shoot"):
 		_attack()
+		_stopMoving()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cycle_weapon") and game_manager != null:
@@ -150,10 +157,10 @@ func _physics_process(delta: float) -> void:
 	# Apply movement
 	if direction:
 		if abs(velocity.x) >= MAX_SPEED:
-			velocity.x = MAX_SPEED * direction
+			velocity.x = MAX_SPEED * direction * SPEED_FACTOR
 		else: 
-			velocity.x += direction * SPEED
+			velocity.x += direction * SPEED * SPEED_FACTOR
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, SPEED) 
 
 	move_and_slide()
