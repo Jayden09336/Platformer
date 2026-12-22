@@ -452,7 +452,6 @@ texture_region_size = Vector2i(32, 32)
 25:19/0 = 0
 26:19/0 = 0
 31:19/0 = 0
-31:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 0:20/0 = 0
 1:20/0 = 0
 2:20/0 = 0
@@ -468,7 +467,6 @@ texture_region_size = Vector2i(32, 32)
 18:20/0 = 0
 19:20/0 = 0
 31:20/0 = 0
-31:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 0:21/0 = 0
 1:21/0 = 0
 2:21/0 = 0
@@ -508,7 +506,6 @@ texture_region_size = Vector2i(32, 32)
 30:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 30:21/0/physics_layer_0/polygon_0/one_way = true
 31:21/0 = 0
-31:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0115967, -16, 3.8969784, -16, 4.068905, 16, -4.126213, 16)
 0:22/0 = 0
 1:22/0 = 0
 2:22/0 = 0
@@ -541,7 +538,6 @@ texture_region_size = Vector2i(32, 32)
 28:22/0 = 0
 30:22/0 = 0
 31:22/0 = 0
-31:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0115967, -16, 3.8969784, -16, 4.068905, 16, -4.126213, 16)
 0:23/0 = 0
 1:23/0 = 0
 2:23/0 = 0
@@ -569,7 +565,6 @@ texture_region_size = Vector2i(32, 32)
 28:23/0 = 0
 30:23/0 = 0
 31:23/0 = 0
-31:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0115967, -16, 3.8969784, -16, 4.068905, 16, -4.126213, 16)
 0:24/0 = 0
 1:24/0 = 0
 2:24/0 = 0
@@ -584,7 +579,6 @@ texture_region_size = Vector2i(32, 32)
 18:24/0 = 0
 19:24/0 = 0
 31:24/0 = 0
-31:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.0115967, -16, 3.8969784, -16, 4.068905, 16, -4.126213, 16)
 0:25/0 = 0
 6:25/0 = 0
 12:25/0 = 0
@@ -598,7 +592,6 @@ texture_region_size = Vector2i(32, 32)
 24:25/0 = 0
 25:25/0 = 0
 31:25/0 = 0
-31:25/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.9900074, 4.873226, -6.017394, -16, 4.9747524, -16, 4.9747515, 4.7717004, 5.9900064, 5.1778026, 6.903737, 6.1930585, 7.0052614, 9.340351, 5.9900064, 9.441875, 5.888482, 16, -7.0052624, 16, -7.1067886, 9.238825, -8.020518, 9.035774, -8.122044, 5.990007, -7.005263, 4.974752)
 0:26/0 = 0
 2:26/0 = 0
 3:26/0 = 0
@@ -617,7 +610,6 @@ texture_region_size = Vector2i(32, 32)
 24:26/0 = 0
 25:26/0 = 0
 31:26/0 = 0
-31:26/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.0052624, 2.1320372, -6.8022118, -16, 5.755478, -16, 5.888482, 2.030511, 6.903737, 1.9289854, 6.903737, 11.776963, 8.325094, 11.980014, 8.2735, 16, -9.035774, 16, -8.934248, 12.081539, -8.122044, 11.776964, -8.020518, 2.030511)
 0:27/0 = 0
 2:27/0 = 0
 3:27/0 = 0
@@ -705,6 +697,9 @@ tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/2 = SubResource("TileSetAtlasSource_7smcb")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6r2m"]
+size = Vector2(20, 245)
+
 [node name="BasicLevel" type="Node2D" unique_id=1701627438]
 
 [node name="Crosshair" parent="." unique_id=1858489091 instance=ExtResource("1_tn7vo")]
@@ -774,7 +769,7 @@ script = ExtResource("10_cat_spawner")
 cat_scene = ExtResource("8_lw5yc")
 
 [node name="SpawnArea1" type="Node2D" parent="CatSpawner" unique_id=1745333256]
-position = Vector2(-371, 83)
+position = Vector2(-581, 80)
 script = ExtResource("11_cat_spawn_area")
 
 [node name="SpawnArea2" type="Node2D" parent="CatSpawner" unique_id=1524200748]
@@ -802,12 +797,34 @@ position = Vector2(226, -340)
 script = ExtResource("11_cat_spawn_area")
 
 [node name="SpawnArea8" type="Node2D" parent="CatSpawner" unique_id=1759701492]
-position = Vector2(574, 73)
+position = Vector2(773, 79)
 script = ExtResource("11_cat_spawn_area")
 
 [node name="item_reversequeue" parent="." unique_id=1020002835 instance=ExtResource("9_pquw8")]
 top_level = true
 position = Vector2(-84, -17)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=301551810]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2131838409]
+position = Vector2(-337, -22.5)
+shape = SubResource("RectangleShape2D_h6r2m")
+one_way_collision = true
+one_way_collision_margin = 31.2
+one_way_collision_direction = Vector2(-1, 0)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=539385158]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=899938405]
+position = Vector2(527, -21.5)
+shape = SubResource("RectangleShape2D_h6r2m")
+one_way_collision = true
+one_way_collision_margin = 32.0
+one_way_collision_direction = Vector2(1, 0)
 
 [connection signal="body_entered" from="item_mousetrap" to="item_mousetrap" method="_on_body_entered"]
 [connection signal="body_entered" from="item_mousetrap2" to="item_mousetrap2" method="_on_body_entered"]
