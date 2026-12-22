@@ -11,7 +11,7 @@ const JUMP_VELOCITY = -300.0
 const MAX_HEALTH := 3
 const DAMAGE_COOLDOWN := 1.0
 
-var SPEED_FACTOR := 1
+var SPEED_FACTOR := 1.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var game_manager: Node = get_tree().get_first_node_in_group("game_manager")
@@ -65,8 +65,9 @@ func _create_health_ui() -> void:
 
 func _stopMoving() -> void:
 	if game_manager.card_queue.size() == 0:
-		return
-	SPEED_FACTOR = 0
+		SPEED_FACTOR = 0.2
+	else:
+		SPEED_FACTOR = 0
 
 func _update_health_ui() -> void:
 	if _health_label != null:

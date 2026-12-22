@@ -8,6 +8,11 @@ const FLOOR_HEIGHT_THRESHOLD := 80.0
 const PROP_HEIGHT_THRESHOLD := 25.0
 const MAX_HEALTH := 50
 
+const DAMAGE_COOLDOWN := 0.9
+
+var SPEED_VAR := 1
+var tookDamage := false
+
 @onready var attack_area: Area2D = $Area2D
 @onready var animated_sprite: AnimatedSprite2D = $Area2D/Sprite2D
 
@@ -17,6 +22,9 @@ var _attack_cooldown := 0.0
 var _attack_target: Node2D
 var health := MAX_HEALTH
 var _is_dead := false
+
+var _damage_timer := -1.0
+var _damage_cooldown := 0.0
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -35,7 +43,9 @@ func _physics_process(delta: float) -> void:
 			add_collision_exception_with(_player)
 
 	_attack_cooldown = maxf(0.0, _attack_cooldown - delta)
+	_damage_cooldown = maxf(0.0, _damage_cooldown - delta)
 	if _attack_timer >= 0.0:
+		SPEED_VAR = 0
 		_attack_timer -= delta
 		if _attack_timer <= 0.0:
 			_attack_timer = -1.0
@@ -43,10 +53,21 @@ func _physics_process(delta: float) -> void:
 				_attack_target.take_damage()
 			_attack_target = null
 			_attack_cooldown = ATTACK_COOLDOWN
+	else:
+		SPEED_VAR = 1
+	if tookDamage:
+		_damage_timer = DAMAGE_COOLDOWN
+		tookDamage = false
+	if _damage_timer >= 0:
+		SPEED_VAR = 0
+		_damage_timer -= delta
+	else:
+		tookDamage = false
+		SPEED_VAR = 1
 
 	if _player != null:
 		var direction := signf(_player.global_position.x - global_position.x)
-		velocity.x = direction * MOVE_SPEED
+		velocity.x = direction * MOVE_SPEED * SPEED_VAR
 		animated_sprite.flip_h = direction < 0.0
 		if _player.global_position.y < global_position.y - FLOOR_HEIGHT_THRESHOLD and is_on_floor():
 			velocity.y = JUMP_VELOCITY
@@ -67,6 +88,8 @@ func take_damage(damage: int = 10) -> void:
 	if _is_dead:
 		return
 	print(damage)
+	
+	tookDamage = true
 
 	health = maxi(0, health - damage)
 	if health == 0:
