@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uu2ray8hk2me"
-path="res://.godot/imported/Claw_Card.png-dbba191f74700cdb2202dbb259f2f0eb.ctex"
+uid="uid://dcwvw1ol1iihn"
+path="res://.godot/imported/MouseTrap_Card.png-410810bec5909f8fa3cb55b84dfe6e19.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/CardsItem/Claw_Card.png"
-dest_files=["res://.godot/imported/Claw_Card.png-dbba191f74700cdb2202dbb259f2f0eb.ctex"]
+source_file="res://assets/sprites/CardsItem/MouseTrap_Card.png"
+dest_files=["res://.godot/imported/MouseTrap_Card.png-410810bec5909f8fa3cb55b84dfe6e19.ctex"]
 
 [params]
 
