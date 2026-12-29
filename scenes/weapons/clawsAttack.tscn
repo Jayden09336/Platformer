@@ -51,7 +51,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pfmgu"]
-size = Vector2(107, 78.5)
+size = Vector2(75, 78.5)
 
 [node name="Area2D" type="Area2D" unique_id=421792274]
 script = ExtResource("11_attack")
@@ -63,5 +63,5 @@ frame = 9
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1557621697]
-position = Vector2(4.5, 0)
+position = Vector2(20.5, 0)
 shape = SubResource("RectangleShape2D_pfmgu")

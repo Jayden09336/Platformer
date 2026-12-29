@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://c0a5ro7lejkwd"]
 
 [ext_resource type="Script" uid="uid://df16dc5tejea" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://bkss05viayxd1" path="res://assets/sprites/RatClaw/RatClaw.003.png" id="2_i4ail"]
+[ext_resource type="Texture2D" uid="uid://bweohcbi2uuvg" path="res://assets/sprites/RatClaw/RatClaw.004.png" id="3_a38lo"]
 [ext_resource type="Texture2D" uid="uid://cgohduljbb1ag" path="res://assets/sprites/RatIdle/RatIdle.001.png" id="3_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://b8cesk5i3n6nm" path="res://assets/sprites/RatRun/RatRun.001.png" id="3_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://b7133kvy8q4m4" path="res://assets/sprites/RatClaw/RatClaw.005.png" id="4_4ni07"]
 [ext_resource type="Texture2D" uid="uid://ddgcq3hxgcdlt" path="res://assets/sprites/RatRun/RatRun.002.png" id="4_fjrip"]
 [ext_resource type="Texture2D" uid="uid://y6ycgc2x5jq5" path="res://assets/sprites/RatIdle/RatIdle.002.png" id="4_oprun"]
 [ext_resource type="Texture2D" uid="uid://de53lh2wyvicq" path="res://assets/sprites/RatIdle/RatIdle.003.png" id="5_a8ls1"]
@@ -12,10 +15,29 @@
 [ext_resource type="Texture2D" uid="uid://bqhg66sn64r2v" path="res://assets/sprites/RatIdle/RatIdle.005.png" id="7_fulsm"]
 [ext_resource type="Texture2D" uid="uid://ciurx71x01jb7" path="res://assets/sprites/RatIdle/RatIdle.006.png" id="8_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://bku3frfrpd2nm" path="res://assets/sprites/RatIdle/RatIdle.007.png" id="9_60mlk"]
+[ext_resource type="Texture2D" uid="uid://umdfxjtffc8o" path="res://assets/sprites/RatJump/RatJump.004.png" id="10_fulsm"]
 [ext_resource type="Texture2D" uid="uid://bsiwbe7860v7k" path="res://assets/sprites/RatIdle/RatIdle.008.png" id="10_i4ail"]
+[ext_resource type="Texture2D" uid="uid://vxmuiorhnclc" path="res://assets/sprites/RatJump/RatJump.005.png" id="11_4r5pv"]
+[ext_resource type="Texture2D" uid="uid://it1rwdrhxutd" path="res://assets/sprites/RatJump/RatJump.006.png" id="12_60mlk"]
+[ext_resource type="Texture2D" uid="uid://cc7ofl6jr128v" path="res://assets/sprites/RatJump/RatJump.007.png" id="13_i4ail"]
+[ext_resource type="Texture2D" uid="uid://dviktnwh5rdar" path="res://assets/sprites/RatJump/RatJump.008.png" id="14_a38lo"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gvoes"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i4ail")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_a38lo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4ni07")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 14.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_f1ej7")
@@ -47,28 +69,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_f1ej7")
+"texture": ExtResource("10_fulsm")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_oprun")
+"texture": ExtResource("11_4r5pv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_a8ls1")
+"texture": ExtResource("12_60mlk")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_qfm1y")
+"texture": ExtResource("13_i4ail")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_fulsm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_4r5pv")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_60mlk")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_i4ail")
+"texture": ExtResource("14_a38lo")
 }],
 "loop": 1,
 "name": &"jump",
@@ -106,9 +119,9 @@ metadata/_edit_group_ = true
 position = Vector2(0, -12)
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_gvoes")
-animation = &"jump"
+animation = &"attack"
 autoplay = "idle"
-frame_progress = 0.6165461
+frame_progress = 0.19320437
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1312804970]
 position = Vector2(-0.99999976, -6)

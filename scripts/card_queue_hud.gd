@@ -11,11 +11,13 @@ var _last_signature: Array[String] = []
 var _player: Node
 var _fire_bar: ProgressBar
 var _ammo_label: Label
+var _card_counter: Label
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_create_weapon_status()
+	_create_card_counter()
 	_refresh_cards()
 
 func _process(_delta: float) -> void:
@@ -28,6 +30,7 @@ func _process(_delta: float) -> void:
 		game_manager = get_tree().get_first_node_in_group("game_manager")
 		if game_manager == null:
 			return
+	_card_counter.text = "Cards: %d   Points: %d" % [game_manager.cards_collected, game_manager.score]
 	var signature := _get_card_paths()
 	if signature != _last_signature:
 		_last_signature = signature
@@ -63,6 +66,27 @@ func _create_weapon_status() -> void:
 	_ammo_label.offset_bottom = -30.0
 	_ammo_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_ammo_label)
+
+func _create_card_counter() -> void:
+	_card_counter = Label.new()
+	_card_counter.name = "CardCounter"
+	_card_counter.text = "Cards: 0   Points: 0"
+	_card_counter.anchor_left = 1.0
+	_card_counter.anchor_right = 1.0
+	_card_counter.anchor_top = 0.0
+	_card_counter.anchor_bottom = 0.0
+	_card_counter.offset_left = -250.0
+	_card_counter.offset_right = -20.0
+	_card_counter.offset_top = 18.0
+	_card_counter.offset_bottom = 50.0
+	_card_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_card_counter.add_theme_font_size_override("font_size", 20)
+	_card_counter.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
+	_card_counter.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	_card_counter.add_theme_constant_override("shadow_offset_x", 2)
+	_card_counter.add_theme_constant_override("shadow_offset_y", 2)
+	_card_counter.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_card_counter)
 
 func _get_card_paths() -> Array[String]:
 	var paths: Array[String] = []

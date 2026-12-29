@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cdj2pqsw1noax" path="res://scenes/item_reversequeue.tscn" id="9_pquw8"]
 [ext_resource type="Script" uid="uid://cjbmddv6u7xyc" path="res://scripts/cat_spawner.gd" id="10_cat_spawner"]
 [ext_resource type="Script" uid="uid://du1vb3jgtdbaj" path="res://scripts/cat_spawn_area.gd" id="11_cat_spawn_area"]
+[ext_resource type="Script" uid="uid://d203aupxuqeui" path="res://scripts/item_spawner.gd" id="12_item_spawner"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7smcb"]
 texture = ExtResource("1_r4rpn")
@@ -736,27 +737,6 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("7_card_hud")
 
-[node name="item_mousetrap" parent="." unique_id=617572129 instance=ExtResource("1_qb4si")]
-position = Vector2(82, -17)
-
-[node name="item_mousetrap2" parent="." unique_id=441807206 instance=ExtResource("1_qb4si")]
-position = Vector2(128, -17)
-
-[node name="item_ratpoison" parent="." unique_id=684595623 instance=ExtResource("7_nn4vb")]
-position = Vector2(-95, 78)
-collision_layer = 2
-collision_mask = 2
-
-[node name="item_ratpoison2" parent="." unique_id=1946293304 instance=ExtResource("7_nn4vb")]
-position = Vector2(34, 79)
-collision_layer = 2
-collision_mask = 2
-
-[node name="item_ratpoison3" parent="." unique_id=2072343607 instance=ExtResource("7_nn4vb")]
-position = Vector2(103, 80)
-collision_layer = 2
-collision_mask = 2
-
 [node name="Player" parent="." unique_id=926568150 instance=ExtResource("2_7smcb")]
 position = Vector2(2, -9)
 
@@ -800,9 +780,49 @@ script = ExtResource("11_cat_spawn_area")
 position = Vector2(773, 79)
 script = ExtResource("11_cat_spawn_area")
 
-[node name="item_reversequeue" parent="." unique_id=1020002835 instance=ExtResource("9_pquw8")]
-top_level = true
-position = Vector2(-84, -17)
+[node name="ItemSpawner" type="Node2D" parent="." unique_id=1846302271]
+script = ExtResource("12_item_spawner")
+item_scenes = Array[PackedScene]([ExtResource("1_qb4si"), ExtResource("7_nn4vb"), ExtResource("9_pquw8")])
+
+[node name="ItemSpawnArea1" type="Node2D" parent="ItemSpawner" unique_id=1308612602]
+position = Vector2(-274, 77)
+script = ExtResource("11_cat_spawn_area")
+spawn_group = "item_spawn_area"
+
+[node name="ItemSpawnArea2" type="Node2D" parent="ItemSpawner" unique_id=600441081]
+position = Vector2(471, 80)
+script = ExtResource("11_cat_spawn_area")
+spawn_group = "item_spawn_area"
+
+[node name="ItemSpawnArea3" type="Node2D" parent="ItemSpawner" unique_id=1232636216]
+position = Vector2(92, -16)
+script = ExtResource("11_cat_spawn_area")
+spawn_group = "item_spawn_area"
+
+[node name="ItemSpawnArea4" type="Node2D" parent="ItemSpawner" unique_id=1913157541]
+position = Vector2(-92, -114)
+script = ExtResource("11_cat_spawn_area")
+spawn_group = "item_spawn_area"
+
+[node name="ItemSpawnArea5" type="Node2D" parent="ItemSpawner" unique_id=948984426]
+position = Vector2(261, -107)
+script = ExtResource("11_cat_spawn_area")
+spawn_group = "item_spawn_area"
+
+[node name="ItemSpawnArea6" type="Node2D" parent="ItemSpawner" unique_id=25875158]
+position = Vector2(86, -115)
+script = ExtResource("11_cat_spawn_area")
+spawn_group = "item_spawn_area"
+
+[node name="ItemSpawnArea7" type="Node2D" parent="ItemSpawner" unique_id=10520062]
+position = Vector2(242, -10)
+script = ExtResource("11_cat_spawn_area")
+spawn_group = "item_spawn_area"
+
+[node name="ItemSpawnArea8" type="Node2D" parent="ItemSpawner" unique_id=1590721898]
+position = Vector2(-79, -18)
+script = ExtResource("11_cat_spawn_area")
+spawn_group = "item_spawn_area"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=301551810]
 collision_layer = 3
@@ -825,6 +845,3 @@ shape = SubResource("RectangleShape2D_h6r2m")
 one_way_collision = true
 one_way_collision_margin = 32.0
 one_way_collision_direction = Vector2(1, 0)
-
-[connection signal="body_entered" from="item_mousetrap" to="item_mousetrap" method="_on_body_entered"]
-[connection signal="body_entered" from="item_mousetrap2" to="item_mousetrap2" method="_on_body_entered"]
