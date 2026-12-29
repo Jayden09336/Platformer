@@ -24,7 +24,6 @@ var _cooldown_duration := WEAPON_FIRE_RATES["claws"]
 var _card_ammo: Dictionary = {}
 var health := MAX_HEALTH
 var _damage_cooldown := 0.0
-var _health_label: Label
 var _is_dead := false
 
 func _ready() -> void:
@@ -66,35 +65,55 @@ func is_dead() -> bool:
 
 func _create_game_over_ui() -> void:
 	var canvas := get_node("HealthUI") as CanvasLayer
-	var game_over_label := Label.new()
-	game_over_label.name = "GameOver"
-	game_over_label.text = "GAME OVER"
-	game_over_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	game_over_label.position = Vector2(-150, -32)
-	game_over_label.size = Vector2(300, 64)
-	game_over_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	game_over_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	game_over_label.add_theme_font_size_override("font_size", 48)
-	game_over_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.35))
-	game_over_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-	game_over_label.add_theme_constant_override("shadow_offset_x", 3)
-	game_over_label.add_theme_constant_override("shadow_offset_y", 3)
-	canvas.add_child(game_over_label)
+	
+	if _heart_container != null:
+		_heart_container.visible = false
+	get_tree().set_group("gameplay_ui", "visible", false)
+		
+	var game_over_rect := TextureRect.new()
+	game_over_rect.name = "GameOver"
+	game_over_rect.texture = load("res://assets/sprites/GAMEOVER.png")
+	
+	game_over_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	game_over_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	
+	canvas.add_child(game_over_rect)
+	game_over_rect.position = Vector2(576, 320)
+	
+	var target_size := Vector2(400, 400)
+	game_over_rect.size = target_size
+	game_over_rect.position -= target_size / 2.0
+
+var _heart_container: HBoxContainer
+var _heart_tex := preload("res://assets/sprites/Heart/Heart.png")
+var _unheart_tex := preload("res://assets/sprites/Heart/Unheart.png")
 
 func _create_health_ui() -> void:
 	var canvas := CanvasLayer.new()
 	canvas.name = "HealthUI"
 	add_child(canvas)
 
-	_health_label = Label.new()
-	_health_label.name = "Hearts"
-	_health_label.position = Vector2(525, 550)
-	_health_label.add_theme_font_size_override("font_size", 28)
-	_health_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.35))
-	_health_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-	_health_label.add_theme_constant_override("shadow_offset_x", 2)
-	_health_label.add_theme_constant_override("shadow_offset_y", 2)
-	canvas.add_child(_health_label)
+	_heart_container = HBoxContainer.new()
+	_heart_container.name = "Hearts"
+	_heart_container.alignment = BoxContainer.ALIGNMENT_CENTER
+	_heart_container.add_theme_constant_override("separation", 3)
+	_heart_container.anchor_left = 0.5
+	_heart_container.anchor_right = 0.5
+	_heart_container.anchor_top = 1.0
+	_heart_container.anchor_bottom = 1.0
+	_heart_container.offset_left = -100.0
+	_heart_container.offset_right = 100.0
+	_heart_container.offset_top = -108.0
+	_heart_container.offset_bottom = -80.0
+	canvas.add_child(_heart_container)
+
+	for i in range(MAX_HEALTH):
+		var heart := TextureRect.new()
+		heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		heart.custom_minimum_size = Vector2(50, 50)
+		_heart_container.add_child(heart)
+
 	_update_health_ui()
 
 func _stopMoving() -> void:
@@ -104,21 +123,24 @@ func _stopMoving() -> void:
 		SPEED_FACTOR = 0
 
 func _update_health_ui() -> void:
-	if _health_label != null:
-		_health_label.text = "♥ ".repeat(health) + "♡ ".repeat(MAX_HEALTH - health)
+	if _heart_container == null:
+		return
+	for i in range(_heart_container.get_child_count()):
+		var heart := _heart_container.get_child(i) as TextureRect
+		heart.texture = _heart_tex if i < health else _unheart_tex 
 
 func get_fire_progress() -> float:
 	return 1.0 - (_fire_cooldown / _cooldown_duration) if _cooldown_duration > 0.0 else 1.0
 
 func get_current_ammo_text() -> String:
 	if game_manager == null or game_manager.card_queue.size() == 0:
-		return "Ammo: ∞"
+		return "AMMO : ∞"
 	var weapon = game_manager.card_queue.front()
 	if weapon is MouseTraps or weapon is RatPoison:
 		var maximum: int = WEAPON_AMMO["mousetraps"] if weapon is MouseTraps else WEAPON_AMMO["ratpoison"]
 		var remaining: int = _card_ammo.get(weapon.get_instance_id(), maximum)
-		return "Ammo: %d / %d" % [remaining, maximum]
-	return "Ammo: ∞"
+		return "AMMO : %d / %d" % [remaining, maximum]
+	return "AMMO : ∞"
 
 func is_firing() -> void:
 	if Input.is_action_pressed("shoot"):
