@@ -25,12 +25,15 @@ var _card_ammo: Dictionary = {}
 var health := MAX_HEALTH
 var _damage_cooldown := 0.0
 var _health_label: Label
+var _is_dead := false
 
 func _ready() -> void:
 	add_to_group("player")
 	_create_health_ui()
 
 func _process(delta: float) -> void:
+	if _is_dead:
+		return
 	_fire_cooldown = maxf(0.0, _fire_cooldown - delta)
 	_damage_cooldown = maxf(0.0, _damage_cooldown - delta)
 	if _damage_cooldown <= 0.0:
@@ -39,13 +42,44 @@ func _process(delta: float) -> void:
 	is_firing()
 
 func take_damage() -> void:
-	if _damage_cooldown > 0.0 or health <= 0:
+	if _damage_cooldown > 0.0 or _is_dead:
 		return
 
 	health -= 1
 	_damage_cooldown = DAMAGE_COOLDOWN
 	_update_health_ui()
 	animated_sprite.modulate = Color(1.0, 0.35, 0.35)
+	if health == 0:
+		_start_game_over()
+
+func _start_game_over() -> void:
+	_is_dead = true
+	_fire_cooldown = INF
+	# Keep the active camera at its current world position as the player leaves.
+	var camera := $Camera2D as Camera2D
+	camera.reparent(get_tree().current_scene, true)
+	velocity = Vector2(-420.0 if animated_sprite.flip_h else 420.0, -220.0)
+	_create_game_over_ui()
+
+func is_dead() -> bool:
+	return _is_dead
+
+func _create_game_over_ui() -> void:
+	var canvas := get_node("HealthUI") as CanvasLayer
+	var game_over_label := Label.new()
+	game_over_label.name = "GameOver"
+	game_over_label.text = "GAME OVER"
+	game_over_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	game_over_label.position = Vector2(-150, -32)
+	game_over_label.size = Vector2(300, 64)
+	game_over_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	game_over_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	game_over_label.add_theme_font_size_override("font_size", 48)
+	game_over_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.35))
+	game_over_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	game_over_label.add_theme_constant_override("shadow_offset_x", 3)
+	game_over_label.add_theme_constant_override("shadow_offset_y", 3)
+	canvas.add_child(game_over_label)
 
 func _create_health_ui() -> void:
 	var canvas := CanvasLayer.new()
@@ -132,6 +166,11 @@ func _attack() -> void:
 		_card_ammo.erase(weapon.get_instance_id())
 
 func _physics_process(delta: float) -> void:
+	if _is_dead:
+		velocity += get_gravity() * delta
+		global_position += velocity * delta
+		return
+
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -152,6 +191,8 @@ func _physics_process(delta: float) -> void:
 	# Play animations
 	if not is_on_floor():
 		animated_sprite.play("jump")
+	elif Input.is_action_pressed("shoot"):
+		animated_sprite.play("attack")
 	elif direction == 0:
 		animated_sprite.play("idle")
 	else:
