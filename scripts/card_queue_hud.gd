@@ -113,7 +113,7 @@ func _refresh_cards() -> void:
 			continue
 		var card_view := TextureRect.new()
 		card_view.texture = texture
-		card_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		card_view.expand_mode = TextureRect.EXPAND_FIT_WIDTH
 		card_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		card_view.size = CARD_SIZE
 		card_view.position = Vector2(draw_index * CARD_SPACING + 20, 20)

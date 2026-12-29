@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcwvw1ol1iihn"
-path="res://.godot/imported/MouseTrap_Card.png-410810bec5909f8fa3cb55b84dfe6e19.ctex"
+uid="uid://qe4fero2md5t"
+path="res://.godot/imported/Cat Sprite Sheet.png-35dff8f27b961fcd32478436b2c75869.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/CardsItem/MouseTrap_Card.png"
-dest_files=["res://.godot/imported/MouseTrap_Card.png-410810bec5909f8fa3cb55b84dfe6e19.ctex"]
+source_file="res://assets/sprites/enemy/Cat Sprite Sheet.png"
+dest_files=["res://.godot/imported/Cat Sprite Sheet.png-35dff8f27b961fcd32478436b2c75869.ctex"]
 
 [params]
 
