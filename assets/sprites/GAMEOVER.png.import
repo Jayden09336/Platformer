@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drkjfg3exufgv"
-path="res://.godot/imported/Poison_Card.png-4aa058130c6b9b28704f6fa526283c11.ctex"
+uid="uid://pj3kowunxssr"
+path="res://.godot/imported/GAMEOVER.png-0a87ced2760142fe29dec8551bfdd935.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/CardsItem/Poison_Card.png"
-dest_files=["res://.godot/imported/Poison_Card.png-4aa058130c6b9b28704f6fa526283c11.ctex"]
+source_file="res://assets/sprites/GAMEOVER.png"
+dest_files=["res://.godot/imported/GAMEOVER.png-0a87ced2760142fe29dec8551bfdd935.ctex"]
 
 [params]
 
