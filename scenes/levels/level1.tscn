@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://c0a5ro7lejkwd" path="res://scenes/player.tscn" id="2_4tcl0"]
 [ext_resource type="Script" uid="uid://bs2rgv766foe2" path="res://scripts/card_queue_hud.gd" id="3_dd0lh"]
 [ext_resource type="Script" uid="uid://cqafsd1r4pv73" path="res://scripts/game_manager.gd" id="4_bfxgj"]
+[ext_resource type="PackedScene" uid="uid://dk0jq1ol2mqoo" path="res://scenes/item_mousetrap.tscn" id="5_2r1tl"]
+[ext_resource type="PackedScene" uid="uid://ouuww737je66" path="res://scenes/item_ratpoison.tscn" id="6_8a7m2"]
+[ext_resource type="PackedScene" uid="uid://cdj2pqsw1noax" path="res://scenes/item_reversequeue.tscn" id="7_plydf"]
 
 [node name="Level1" type="Node2D" unique_id=1387694046]
 
@@ -46,3 +49,12 @@ script = ExtResource("3_dd0lh")
 
 [node name="GameManager" type="Node" parent="." unique_id=751617780]
 script = ExtResource("4_bfxgj")
+
+[node name="item_mousetrap" parent="." unique_id=617572129 instance=ExtResource("5_2r1tl")]
+position = Vector2(-496, 365)
+
+[node name="item_ratpoison" parent="." unique_id=684595623 instance=ExtResource("6_8a7m2")]
+position = Vector2(-452, 365)
+
+[node name="item_reversequeue" parent="." unique_id=1020002835 instance=ExtResource("7_plydf")]
+position = Vector2(-380, 338)

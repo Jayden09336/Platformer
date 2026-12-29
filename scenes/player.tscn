@@ -83,7 +83,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("14_a38lo")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"jump",
 "speed": 12.0
 }, {
@@ -119,9 +119,10 @@ metadata/_edit_group_ = true
 position = Vector2(0, -12)
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_gvoes")
-animation = &"attack"
+animation = &"jump"
 autoplay = "idle"
-frame_progress = 0.19320437
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1312804970]
 position = Vector2(-0.99999976, -6)

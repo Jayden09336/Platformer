@@ -190,7 +190,8 @@ func _physics_process(delta: float) -> void:
 		
 	# Play animations
 	if not is_on_floor():
-		animated_sprite.play("jump")
+		if animated_sprite.animation != "jump":
+			animated_sprite.play("jump")
 	elif Input.is_action_pressed("shoot"):
 		animated_sprite.play("attack")
 	elif direction == 0:
